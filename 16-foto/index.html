@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЕГМ НЕРУД: щебень, песок, грунт с доставкой самосвалами по Москве и МО</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Щебень, песок, ПГС и грунт от 650 ₽/т. Собственные самосвалы, подача от 24 часов, работа по договору. Вывоз грунта и снега, аренда спецтехники.">
+<!--
+  Концепция: «Фото-обложка». Первый экран целиком на одном обработанном кадре (sneg.jpg): градиентная карта
+  графит→красный, сильное зерно, затемнение; масштаб фото ограничен 1.5x, остальное скрыто зерном. Ниже чистые белые секции.
+  Референс: yeezy.com / endclothing.com (одна обложка + белый каталог), журнальные кадры без рамок.
+-->
+<style>
+@font-face{font-family:"Golos Text";font-weight:400;font-display:swap;src:url(../_assets/fonts/golos-cyrillic-400.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:400;font-display:swap;src:url(../_assets/fonts/golos-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";font-weight:500;font-display:swap;src:url(../_assets/fonts/golos-cyrillic-500.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:500;font-display:swap;src:url(../_assets/fonts/golos-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";font-weight:700;font-display:swap;src:url(../_assets/fonts/golos-cyrillic-700.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:700;font-display:swap;src:url(../_assets/fonts/golos-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";font-weight:800;font-display:swap;src:url(../_assets/fonts/golos-cyrillic-800.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:800;font-display:swap;src:url(../_assets/fonts/golos-latin-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --ink:#141518; --red:#E3120B; --soft:#f5f5f7; --mut:#5c5f67; --line:rgba(20,21,24,.14);
+  --out:cubic-bezier(.23,1,.32,1); --ease:cubic-bezier(.2,.7,.2,1);
+  --pad:clamp(20px,4vw,56px);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 1.6 1.6 0 -1.1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 "Golos Text",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden;font-variant-numeric:tabular-nums}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+.cap{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:500}
+
+/* header: прозрачный над фото, белый после */
+.hd{position:fixed;top:0;left:0;right:0;z-index:30;color:#fff;transition:background .3s var(--out),color .3s var(--out),border-color .3s;border-bottom:1px solid transparent}
+.hd .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.hd .logo{position:relative;height:34px;width:110px;flex:none}
+.hd .logo img{position:absolute;inset:0;height:34px;width:auto;transition:opacity .3s}
+.hd .logo .on-light{opacity:0}
+.hd nav{display:flex;gap:28px;margin-left:auto;font-size:15px}
+.hd nav a{position:relative;padding:8px 0}
+.hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--out)}
+.hd .tel{font-weight:700;white-space:nowrap;padding:8px 0}
+.hd.solid{background:rgba(255,255,255,.94);color:var(--ink);border-bottom-color:var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hd.solid .logo .on-light{opacity:1}.hd.solid .logo .on-dark{opacity:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;background:var(--red);color:#fff;font-weight:600;border:0;border-radius:2px;cursor:pointer;transition:transform .16s var(--out),background .2s,color .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+.btn.line.dk{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:max(100vh,620px);min-height:max(100svh,620px);color:#fff;display:flex;flex-direction:column;overflow:hidden;background:var(--ink);isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-3}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(1) contrast(1.35) brightness(.78)}
+.hero .tone{position:absolute;inset:0;z-index:-2;background:#E3120B;mix-blend-mode:multiply;opacity:.72}
+.hero .shade{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(20,21,24,.7) 0%,rgba(20,21,24,.15) 28%,rgba(20,21,24,.35) 55%,rgba(20,21,24,.9) 100%),
+  linear-gradient(90deg,rgba(20,21,24,.55),rgba(20,21,24,0) 70%)}
+.hero .grain{position:absolute;inset:0;z-index:-1;background:var(--grain);background-size:240px;opacity:.75;mix-blend-mode:overlay;pointer-events:none}
+.hero .grain.b{background-size:130px;opacity:.28;mix-blend-mode:soft-light}
+.hero-in{margin-top:auto;padding-top:120px;padding-bottom:clamp(28px,5vh,48px);width:100%}
+.hero h1{font-weight:800;font-size:clamp(46px,9.2vw,148px);line-height:.96;letter-spacing:-.04em;max-width:12ch;overflow-wrap:anywhere}
+.hero .sub{margin-top:clamp(18px,3vh,30px);font-size:clamp(18px,1.6vw,22px);line-height:1.35;max-width:560px;color:rgba(255,255,255,.92)}
+.hero .act .btn{background:#fff;color:var(--ink)}
+.hero .act{display:flex;align-items:center;flex-wrap:wrap;gap:16px 36px;margin-top:clamp(22px,4vh,40px)}
+.hero .phone{font-weight:800;font-size:clamp(30px,4vw,60px);letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.hero .phone small{display:block;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.95;margin-bottom:8px}
+.hero .prices{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(28px,5vh,56px);border-top:1px solid rgba(255,255,255,.4)}
+.hero .prices div{padding:14px 16px 0 0;font-size:15px;color:rgba(255,255,255,.8)}
+.hero .prices div+div{padding-left:16px;border-left:1px solid rgba(255,255,255,.22)}
+.hero .prices b{display:block;font-size:clamp(20px,2vw,28px);color:#fff;letter-spacing:-.02em;font-weight:700;margin-top:2px}
+.hero .prices b i{font-style:normal;font-weight:400;font-size:15px;opacity:.8;letter-spacing:0}
+
+/* sections */
+section{padding:clamp(80px,10vw,150px) 0}
+.h2{font-size:clamp(36px,5.2vw,76px);line-height:1;letter-spacing:-.04em;font-weight:800;max-width:14ch}
+.split{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.split .l{grid-column:1/5}
+.split .r{grid-column:6/13}
+.sticky{position:sticky;top:104px}
+.sticky .cap{margin-top:20px;max-width:260px;text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}
+
+/* materials */
+.grp{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--ink)}
+.grp:last-of-type{border-bottom:1px solid var(--ink)}
+.duo{position:relative;overflow:hidden;background:var(--ink);isolation:isolate}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.95)}
+.duo::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:160px;mix-blend-mode:overlay;opacity:.7}
+.grp .duo{grid-column:1/4;aspect-ratio:4/3;align-self:start}
+.grp h3{grid-column:4/7;font-size:clamp(26px,2.8vw,40px);line-height:1.02;letter-spacing:-.03em;font-weight:700}
+.grp h3 small{display:block;margin-top:10px;font-size:15px;font-weight:400;letter-spacing:0;color:var(--mut);line-height:1.4}
+.grp ul{grid-column:7/13;list-style:none}
+.grp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.grp li:first-child{padding-top:0}
+.grp li:last-child{border-bottom:0;padding-bottom:0}
+.grp li span{font-size:19px;font-weight:500}
+.grp li span em{display:block;font-style:normal;font-size:14px;color:var(--mut);font-weight:400}
+.grp li b{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.025em;font-weight:700;white-space:nowrap}
+.grp li b i{font-style:normal;font-weight:400;font-size:15px;color:var(--mut);letter-spacing:0}
+.after{margin-top:20px;color:var(--mut);font-size:15px;max-width:620px}
+.dv{margin-top:clamp(56px,7vw,100px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.dv div{padding:20px 16px 0 0;font-size:16px;color:var(--mut)}
+.dv div+div{padding-left:20px;border-left:1px solid var(--line)}
+.dv b{display:block;margin-top:10px;font-size:clamp(28px,3vw,44px);letter-spacing:-.035em;color:var(--ink);font-weight:800}
+.dv-h{margin-top:clamp(56px,7vw,100px);display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.dv-h h3{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em;font-weight:700}
+.dv-h p{color:var(--mut);font-size:16px}
+.dv{margin-top:20px}
+
+/* services */
+.svc{list-style:none;border-top:1px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px 24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.svc h3{font-size:clamp(26px,3vw,42px);letter-spacing:-.035em;line-height:1.05;font-weight:700;grid-column:1}
+.svc p{grid-column:1;color:var(--mut);max-width:520px}
+.svc .pr{grid-column:2;grid-row:1/3;text-align:right;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.svc .pr small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.svc a.go{grid-column:1;justify-self:start;font-weight:600;border-bottom:1px solid var(--red);padding:6px 0 2px;margin-top:6px;transition:color .2s}
+.ph2{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ph2 .duo{aspect-ratio:4/3}
+.ph2 .duo:nth-child(2){margin-top:56px}
+
+/* why */
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:clamp(40px,5vw,72px)}
+.fig{padding:24px 20px 0 0}
+.fig+.fig{padding-left:20px;border-left:1px solid var(--line)}
+.fig b{display:block;font-size:clamp(56px,8vw,128px);line-height:.95;letter-spacing:-.05em;font-weight:800}
+.fig p{margin-top:12px;color:var(--mut);max-width:200px}
+.why-p{margin-top:clamp(40px,5vw,72px);font-size:clamp(20px,2vw,28px);line-height:1.3;letter-spacing:-.015em;font-weight:500;max-width:760px}
+
+/* steps горизонтально */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;margin-top:clamp(40px,5vw,72px);counter-reset:s}
+.steps li{position:relative;padding-top:28px;border-top:1px solid var(--ink)}
+.steps li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--red)}
+.steps .k{font-size:14px;color:var(--mut);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.steps h3{margin-top:12px;font-size:clamp(24px,2.4vw,34px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+.steps p{margin-top:12px;color:var(--mut);max-width:260px}
+
+/* quote */
+.quote{background:var(--soft)}
+.quote blockquote{font-size:clamp(28px,4.2vw,64px);line-height:1.05;letter-spacing:-.035em;font-weight:700;max-width:22ch}
+.quote figcaption{margin-top:32px;color:var(--mut)}
+.quote figcaption b{color:var(--ink);font-weight:600}
+
+/* faq */
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-size:clamp(19px,1.8vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.2;min-height:56px;transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--ink),var(--ink)) center/16px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 16px no-repeat;transition:transform .3s var(--out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 0 24px;max-width:600px;color:var(--mut);font-size:17px}
+
+/* form */
+.contact{background:var(--soft)}
+.fld{display:block;margin-bottom:22px}
+.fld span{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;min-height:52px;padding:12px 0;background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;font-size:18px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red)}
+.fld select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23141518' stroke-width='1.6'/%3E%3C/svg%3E") right 4px center no-repeat}
+.consent{margin-top:16px;font-size:14px;color:var(--mut);max-width:440px}
+.thanks{display:none;padding:28px 0;border-top:1px solid var(--ink)}
+.thanks b{display:block;font-size:clamp(32px,4vw,52px);letter-spacing:-.03em;line-height:1.05}
+.thanks p{margin-top:10px;color:var(--mut)}
+.cform.sent form{display:none}.cform.sent .thanks{display:block}
+.cinfo dl{border-top:1px solid var(--ink)}
+.cinfo dt{margin-top:22px;font-size:14px;color:var(--mut)}
+.cinfo dd{font-size:19px;font-weight:500;overflow-wrap:anywhere}
+.cinfo .big{font-size:clamp(28px,2.8vw,40px);font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.contact .split .l{grid-column:1/6}.contact .split .r{grid-column:7/13}
+
+footer{background:var(--ink);color:#c3c5cb;padding:56px 0 40px;font-size:14px;line-height:1.7}
+footer .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:24px}
+footer img{height:30px;width:auto;grid-column:1/4}
+footer .a1{grid-column:4/9}footer .a2{grid-column:9/13}
+footer a{color:#fff}
+
+.bar{display:none}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1,.hero .sub,.hero .act,.hero .prices{animation:rise .7s var(--ease) both}
+.hero .sub{animation-delay:.08s}.hero .act{animation-delay:.16s}.hero .prices{animation-delay:.24s}
+
+@media (hover:hover) and (pointer:fine){
+  .hd nav a:hover::after{transform:scaleX(1)}
+  .btn:hover{background:#c40f09}
+  .btn.line:hover{background:#fff;color:var(--ink)}
+  .btn.line.dk:hover{background:var(--ink);color:#fff}
+  .svc a.go:hover,.faq summary:hover{color:var(--red)}
+  .duo img{transition:transform .8s var(--out)}
+  .grp:hover .duo img{transform:scale(1.04)}
+}
+
+@media (max-width:1100px){
+  .hd nav{gap:18px}
+  .grp .duo{grid-column:1/5}.grp h3{grid-column:5/13}.grp ul{grid-column:1/13;margin-top:24px}
+}
+@media (max-width:900px){
+  .hd nav{display:none}.hd .tel{margin-left:auto}
+  .hd .wrap{gap:16px;height:64px}
+  .hero-in{padding-top:96px;padding-bottom:84px}
+  .hero h1{font-size:clamp(42px,13vw,76px);line-height:.98}
+  .hero .prices{grid-template-columns:1fr 1fr}
+  .hero .prices div:nth-child(3){padding-left:0;border-left:0}
+  .hero .prices div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.22);margin-top:12px}
+  .hero .act .btn{display:none}
+  .split .l,.split .r,.contact .split .l,.contact .split .r{grid-column:1/13}
+  .sticky{position:static}
+  .split .r{margin-top:36px}
+  .grp .duo{grid-column:1/6}.grp h3{grid-column:6/13}
+  .dv{grid-template-columns:1fr 1fr}
+  .dv div:nth-child(3){padding-left:0;border-left:0}
+  .dv div:nth-child(n+3){border-top:1px solid var(--line);margin-top:16px}
+  .figs{grid-template-columns:1fr 1fr}
+  .fig:nth-child(3){padding-left:0;border-left:0}
+  .fig:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps p{max-width:none}
+  .svc li{grid-template-columns:minmax(0,1fr) auto}
+  .ph2{grid-template-columns:1fr 1fr;gap:12px}.ph2 .duo:nth-child(2){margin-top:28px}
+  footer .wrap>*{grid-column:1/13!important}
+  body{padding-bottom:64px}
+  .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bar a{display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:700;font-size:17px;transition:transform .16s var(--out)}
+  .bar a:active{transform:scale(.97)}
+  .bar .c{background:var(--red);color:#fff}
+}
+@media (max-width:520px){
+  .grp .duo{grid-column:1/13;aspect-ratio:16/9}
+  .grp h3{grid-column:1/13;margin-top:18px}
+  .hd .logo{width:88px;height:28px}.hd .logo img{height:28px}
+  .hd .tel{font-size:16px}
+  .hero .phone{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .hero h1,.hero .sub,.hero .act,.hero .prices{animation:none}
+  .js .rv{transform:none;transition:opacity .2s linear}
+  .duo img{transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ЕГМ НЕРУД, наверх"><img class="on-dark" src="../_assets/logo-white.png" alt="ЕГМ НЕРУД" height="30"><img class="on-light" src="../_assets/logo-on-light.png" alt="" height="30"></a>
+    <nav aria-label="Разделы">
+      <a href="#materialy">Материалы</a>
+      <a href="#uslugi">Услуги</a>
+      <a href="#kak">Как работаем</a>
+      <a href="#voprosy">Вопросы</a>
+      <a href="#zayavka">Контакты</a>
+    </nav>
+    <a class="tel" href="tel:+79629101530">+7 (962) 910-15-30</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="bg"><img src="../_assets/sneg.jpg" alt="" width="960" height="680" fetchpriority="high"></div>
+  <div class="tone"></div>
+  <div class="shade"></div>
+  <div class="grain"></div><div class="grain b"></div>
+  <div class="wrap hero-in">
+    <h1>Щебень, песок и грунт на объект</h1>
+    <p class="sub">Свои самосвалы по Москве и МО. Подача от 24 часов, цену подтверждаем за 15 минут.</p>
+    <div class="act">
+      <a class="phone" href="tel:+79629101530"><small>Позвонить, 24/7</small>+7 (962) 910-15-30</a>
+      <a class="btn" href="#zayavka">Оставить заявку</a>
+    </div>
+    <div class="prices">
+      <div>Песок<b>от 650 <i>₽/т</i></b></div>
+      <div>ПГС<b>от 800 <i>₽/т</i></b></div>
+      <div>Щебень<b>от 950 <i>₽/т</i></b></div>
+      <div>Вывоз грунта<b>от 400 <i>₽/м³</i></b></div>
+    </div>
+  </div>
+</div>
+
+<section id="materialy">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:clamp(40px,5vw,72px)">
+      <div class="l rv"><h2 class="h2">Материалы</h2></div>
+      <div class="r rv" style="align-self:end"><p class="cap" style="text-transform:none;letter-spacing:0;font-size:17px;font-weight:400;max-width:440px">Цены ориентировочные, за тонну без доставки. Точную подтверждаем в течение 15 минут.</p></div>
+    </div>
+
+    <div class="grp rv">
+      <div class="duo"><img src="../_assets/sheben.jpg" alt="Щебень" width="760" height="480" loading="lazy"></div>
+      <h3>Щебень<small>Фракции: 5–10, 20–40, 40–70</small></h3>
+      <ul>
+        <li><span>Гранитный<em>1,4 т/м³</em></span><b>2 350 <i>₽/т</i></b></li>
+        <li><span>Известняковый<em>1,3 т/м³</em></span><b>1 450 <i>₽/т</i></b></li>
+        <li><span>Вторичный<em>1,35 т/м³</em></span><b>950 <i>₽/т</i></b></li>
+      </ul>
+    </div>
+    <div class="grp rv">
+      <div class="duo"><img src="../_assets/pesok.jpg" alt="Песок" width="760" height="480" loading="lazy"></div>
+      <h3>Песок</h3>
+      <ul>
+        <li><span>Сеяный<em>1,6 т/м³</em></span><b>650 <i>₽/т</i></b></li>
+        <li><span>Мытый<em>1,55 т/м³</em></span><b>900 <i>₽/т</i></b></li>
+      </ul>
+    </div>
+    <div class="grp rv">
+      <div class="duo"><img src="../_assets/pgs.jpg" alt="ПГС" width="760" height="480" loading="lazy"></div>
+      <h3>ПГС</h3>
+      <ul><li><span>Песчано-гравийная смесь<em>1,65 т/м³</em></span><b>800 <i>₽/т</i></b></li></ul>
+    </div>
+    <div class="grp rv">
+      <div class="duo"><img src="../_assets/grunt.jpg" alt="Грунт" width="760" height="480" loading="lazy"></div>
+      <h3>Грунт</h3>
+      <ul><li><span>Плодородный<em>1,2 т/м³</em></span><b>700 <i>₽/т</i></b></li></ul>
+    </div>
+    <p class="after rv">Галька, ЩПС и отсев: по запросу.</p>
+
+    <div class="dv-h rv"><h3>Доставка за один самосвал, 25 т</h3><p>Считаем по расстоянию от МКАД</p></div>
+    <div class="dv rv">
+      <div>В пределах МКАД<b class="num">7 500 ₽</b></div>
+      <div>До 30 км от МКАД<b class="num">8 500 ₽</b></div>
+      <div>30–60 км<b class="num">10 500 ₽</b></div>
+      <div>60–100 км<b class="num">13 500 ₽</b></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:40px" class="rv">
+      <a class="btn" href="tel:+79629101530">Позвонить</a>
+      <a class="btn line dk" href="#zayavka" data-need="Щебень, песок, грунт">Оставить заявку</a>
+    </div>
+  </div>
+</section>
+
+<section id="uslugi" style="background:var(--soft)">
+  <div class="wrap split">
+    <div class="l"><div class="sticky rv"><h2 class="h2">Услуги</h2><p class="cap">Не только материалы: вывозим, сдаём в аренду, ставим технику на объект.</p></div></div>
+    <div class="r">
+      <ul class="svc rv">
+        <li><h3>Вывоз грунта</h3><p>Грузим и вывозим собственными самосвалами.</p><span class="pr num">от 400 ₽<small>за м³</small></span><a class="go" href="#zayavka" data-need="Вывоз грунта">Заказать вывоз</a></li>
+        <li><h3>Вывоз снега</h3><p>Со стройплощадок и коммерческой недвижимости.</p><span class="pr">по запросу</span><a class="go" href="#zayavka" data-need="Вывоз снега">Заказать вывоз</a></li>
+        <li><h3>Аренда спецтехники</h3><p>Цена фиксируется на весь срок аренды.</p><span class="pr">по запросу</span><a class="go" href="#zayavka" data-need="Аренда спецтехники">Узнать цену</a></li>
+        <li><h3>Контейнеры</h3><p>Для строительных отходов.</p><span class="pr">по запросу</span><a class="go" href="#zayavka" data-need="Контейнеры">Узнать цену</a></li>
+        <li><h3>Самосвалы на объект</h3><p>От одной машины до постоянной логистики стройплощадки.</p><span class="pr num">от 7 500 ₽<small>рейс, 25 т</small></span><a class="go" href="#zayavka" data-need="Самосвалы на объект">Заказать машину</a></li>
+      </ul>
+      <div class="ph2 rv">
+        <div class="duo"><img src="../_assets/pogruzka.jpg" alt="Погрузка самосвала" width="800" height="600" loading="lazy"></div>
+        <div class="duo"><img src="../_assets/park.jpg" alt="Автопарк ЕГМ" width="800" height="600" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pochemu">
+  <div class="wrap">
+    <h2 class="h2 rv" style="max-width:16ch">Свои самосвалы, без посредников</h2>
+    <div class="figs rv">
+      <div class="fig"><b>8+</b><p>лет в поставках</p></div>
+      <div class="fig"><b>7+</b><p>единиц собственной техники</p></div>
+      <div class="fig"><b>40+</b><p>объектов ежемесячно</p></div>
+      <div class="fig"><b>24/7</b><p>на связи</p></div>
+    </div>
+    <p class="why-p rv">Работаем с юрлицами по договору. Объёмы от одной машины до постоянной логистики стройплощадки.</p>
+  </div>
+</section>
+
+<section id="kak" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2 rv" style="max-width:none">Как работаем</h2>
+    <ol class="steps rv">
+      <li><span class="k">Шаг 1</span><h3>Заявка</h3><p>Звонок, форма или мессенджер.</p></li>
+      <li><span class="k">Шаг 2</span><h3>Расчёт и договор</h3><p>Цену подтверждаем в течение 15 минут.</p></li>
+      <li><span class="k">Шаг 3</span><h3>Подача самосвала</h3><p>От 24 часов.</p></li>
+      <li><span class="k">Шаг 4</span><h3>Выгрузка и документы</h3><p>Закрывающие документы после выгрузки.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <figure class="rv">
+      <blockquote>«Главные ценности нашей компании — соблюдение договорённостей, верность принципам и победа вместе с заказчиком»</blockquote>
+      <figcaption><b>Владимир Балабанов</b>, генеральный директор ООО «ЕГМ»</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="voprosy">
+  <div class="wrap split">
+    <div class="l"><div class="sticky rv"><h2 class="h2">Вопросы</h2></div></div>
+    <div class="r">
+      <div class="faq rv">
+        <details><summary>Как считается цена с доставкой?</summary><div class="a">Цена материала за тонну плюс доставка за один самосвал на 25 т: 7 500 ₽ в пределах МКАД, 8 500 ₽ до 30 км от МКАД, 10 500 ₽ за 30–60 км, 13 500 ₽ за 60–100 км.</div></details>
+        <details><summary>Как быстро подадите технику?</summary><div class="a">От 24 часов с момента заявки. На связи 24/7.</div></details>
+        <details><summary>Работаете с юрлицами?</summary><div class="a">Да, по договору. Закрывающие документы передаём после выгрузки.</div></details>
+        <details><summary>Можно заказать одну машину?</summary><div class="a">Да. Объёмы от одной машины до постоянной логистики стройплощадки.</div></details>
+        <details><summary>Возите сами или через перевозчиков?</summary><div class="a">Собственными самосвалами, без посредников. В парке 7+ единиц техники.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="zayavka">
+  <div class="wrap split">
+    <div class="l">
+      <h2 class="h2 rv" style="max-width:10ch">Заявка</h2>
+      <div class="cinfo rv" style="margin-top:40px">
+        <dl>
+          <dt>Телефон, 24/7</dt><dd><a class="big" href="tel:+79629101530">+7 (962) 910-15-30</a></dd>
+          <dt>Email</dt><dd><a href="mailto:sale@egm-nerud.ru">sale@egm-nerud.ru</a></dd>
+          <dt>Адрес</dt><dd>г. Москва, пр-кт Мира, 102к1</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="r">
+      <div class="cform rv" id="cform">
+        <form id="f" novalidate>
+          <label class="fld"><span>Имя</span><input name="name" autocomplete="name" required></label>
+          <label class="fld"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>
+          <label class="fld"><span>Что нужно</span>
+            <select name="need" id="need"><option>Щебень, песок, грунт</option><option>Вывоз грунта</option><option>Вывоз снега</option><option>Аренда спецтехники</option><option>Контейнеры</option><option>Самосвалы на объект</option></select>
+          </label>
+          <label class="fld"><span>Комментарий: объём, адрес, срок</span><textarea name="msg" rows="2"></textarea></label>
+          <button class="btn" type="submit">Отправить заявку</button>
+          <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+        <div class="thanks" role="status"><b>Спасибо.</b><p>Заявка принята. Перезвоним и подтвердим цену в течение 15 минут.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../_assets/logo-white.png" alt="ЕГМ НЕРУД" height="30">
+    <div class="a1">ООО «ЕГМ»<br>ИНН 7727442967, ОГРН 1207700145850<br>г. Москва, пр-кт Мира, 102к1</div>
+    <div class="a2"><a href="tel:+79629101530">+7 (962) 910-15-30</a><br><a href="mailto:sale@egm-nerud.ru">sale@egm-nerud.ru</a></div>
+  </div>
+</footer>
+
+<div class="bar"><a href="tel:+79629101530" class="c">Позвонить</a><a href="#zayavka">Заявка</a></div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var hd=document.getElementById('hd');
+  function sc(){hd.classList.toggle('solid',window.scrollY>window.innerHeight*.6)}
+  sc();window.addEventListener('scroll',sc,{passive:true});
+  var need=document.getElementById('need');
+  document.querySelectorAll('[data-need]').forEach(function(a){
+    a.addEventListener('click',function(){need.value=a.getAttribute('data-need')});
+  });
+  var f=document.getElementById('f');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    f.querySelectorAll('[required]').forEach(function(i){
+      if(!i.value.trim()){ok=false;i.style.borderBottomColor='#E3120B'}else{i.style.borderBottomColor=''}
+    });
+    if(!ok)return;
+    document.getElementById('cform').classList.add('sent');
+  });
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.05});
+    els.forEach(function(e){io.observe(e)});
+  }else{els.forEach(function(e){e.classList.add('in')})}
+})();
+</script>
+</body>
+</html>

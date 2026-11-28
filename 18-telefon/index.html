@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Концепция: «Плакат с номером» — телефон как единственный герой первого экрана, mobile-first.
+  Референс: yeezy.com (одна вещь на экран, огромный тип), awwwards «same-day-aggregates» (нерудка без декора), уличные плакаты с телефоном.
+  Главное взаимодействие: тап по номеру/кнопке = звонок; номер копируется по клику на десктопе.
+-->
+<link rel="icon" href="data:,">
+<title>ЕГМ НЕРУД — +7 (962) 910-15-30. Щебень, песок, ПГС, грунт</title>
+<meta name="description" content="Звоните 24/7: +7 (962) 910-15-30. Щебень, песок, ПГС, грунт с доставкой по Москве и МО. Цену назовём за 15 минут.">
+<style>
+@font-face{font-family:"Golos Text";font-weight:400;font-display:swap;src:url(../_assets/fonts/golos-cyrillic-400.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:400;font-display:swap;src:url(../_assets/fonts/golos-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";font-weight:500;font-display:swap;src:url(../_assets/fonts/golos-cyrillic-500.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:500;font-display:swap;src:url(../_assets/fonts/golos-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";font-weight:800;font-display:swap;src:url(../_assets/fonts/golos-cyrillic-800.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-weight:800;font-display:swap;src:url(../_assets/fonts/golos-latin-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{--red:#E3120B;--ink:#141518;--ink2:#5a5d64;--line:#e4e5e8;--soft:#f5f5f7;--out:cubic-bezier(.23,1,.32,1);--ease:cubic-bezier(.2,.7,.2,1);--pad:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.55 "Golos Text",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-wrap:anywhere;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.light :focus-visible,.light:focus-visible{outline-color:var(--red)}
+
+/* ---------- poster ---------- */
+.poster{background:var(--ink);color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:0 var(--pad);position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;height:64px;border-bottom:1px solid rgba(255,255,255,.16);gap:16px}
+.top a{display:flex;align-items:center;min-height:44px}.top img{height:26px;width:auto}
+.top span{font-size:14px;color:#b9bbc1;white-space:nowrap}
+.top span b{color:#fff;font-weight:500}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:36px 0 28px}
+.cap{font-size:16px;color:#c9cbd1;margin-bottom:14px}
+.num{display:block;font-weight:800;line-height:1.06;letter-spacing:-.03em;font-size:17.6vw;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;transition:color .15s ease;-webkit-tap-highlight-color:transparent}
+.num span{display:block}
+.num .a{color:#fff}
+@media (hover:hover){.num:hover{color:var(--red)}}
+.num:active{opacity:.85}
+.rule{height:6px;background:var(--red);margin:28px 0 22px;width:88px}
+.sub{font-size:20px;line-height:1.35;letter-spacing:-.01em;font-weight:500;max-width:22em}
+.sub small{display:block;margin-top:10px;font-size:16px;font-weight:400;color:#c9cbd1}
+.copied{display:inline-block;margin-left:12px;font-size:14px;font-weight:500;color:#fff;background:var(--red);padding:2px 10px;border-radius:3px;vertical-align:middle;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s var(--out);letter-spacing:0}
+.copied.on{opacity:1;transform:none}
+
+.actions{display:grid;grid-template-columns:1fr;gap:10px;padding-bottom:20px}
+.btn{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 20px;border:1px solid rgba(255,255,255,.28);border-radius:4px;font-size:18px;font-weight:500;color:#fff;background:transparent;cursor:pointer;transition:transform .16s var(--out),background-color .15s ease,border-color .15s ease,color .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.call{background:var(--red);border-color:var(--red);font-weight:800;font-size:20px;min-height:68px}
+.btn svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--out)}
+@media (hover:hover){
+  .btn:hover svg{transform:translateX(4px)}
+  .btn:not(.call):hover{background:#fff;color:var(--ink);border-color:#fff}
+  .btn.call:hover{background:#c40f09;border-color:#c40f09}
+}
+
+/* ---------- price ---------- */
+.price{padding:64px var(--pad) 8px}
+.wrap{max-width:1240px;margin:0 auto}
+.h{font-size:34px;line-height:1.02;letter-spacing:-.035em;font-weight:800;margin-bottom:8px}
+.h-sub{color:var(--ink2);margin-bottom:28px}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th{font-weight:400;font-size:14px;color:var(--ink2);text-align:left;padding:0 0 10px;border-bottom:2px solid var(--ink)}
+.tbl th.r,.tbl td.r{text-align:right}
+.tbl td{padding:16px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.tbl td:first-child{font-weight:500}
+.tbl td.p{font-weight:800;font-size:24px;letter-spacing:-.025em;white-space:nowrap}
+.tbl td.p small{font-size:14px;font-weight:400;color:var(--ink2);letter-spacing:0;margin-left:3px}
+.dim{display:none}
+.note{margin-top:16px;font-size:14px;color:var(--ink2)}
+.cols{display:block}
+.block{margin-top:56px}
+
+.srv{list-style:none;border-top:2px solid var(--ink)}
+.srv li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.srv b{font-weight:500}
+.srv span{color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+.srv span.y{color:var(--ink);font-weight:800}
+
+/* facts */
+.facts{margin:56px calc(var(--pad)*-1) 0;background:var(--soft);padding:36px var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+.facts b{display:block;font-size:48px;line-height:.95;letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}
+.facts b i{font-style:normal;color:var(--red)}
+.facts span{display:block;margin-top:6px;font-size:14px;color:var(--ink2);line-height:1.35}
+
+/* faq + form */
+.lower{padding:64px var(--pad) 40px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:56px;padding:12px 0;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:transform .2s var(--out)}
+details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+details p{padding:0 32px 18px 0;color:var(--ink2);max-width:40em}
+@media (hover:hover){summary:hover{color:var(--red)}}
+form{display:grid;gap:16px;margin-top:4px}
+label{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+input,textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid #c9cbd0;border-radius:4px;background:#fff;font-size:16px;transition:border-color .15s ease,box-shadow .15s ease}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,21,24,.09)}
+.submit{min-height:56px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;cursor:pointer;transition:transform .16s var(--out),background-color .15s ease}
+.submit:active{transform:scale(.97)}
+@media (hover:hover){.submit:hover{background:var(--red)}}
+.consent{font-size:14px;color:var(--ink2);line-height:1.45}
+.thanks{display:none;border-top:2px solid var(--ink);padding:24px 0}
+.thanks b{display:block;font-size:28px;letter-spacing:-.03em;font-weight:800}
+.thanks span{color:var(--ink2)}
+form.done{display:none}form.done+.thanks{display:block}
+.contacts{list-style:none;margin-top:44px;border-top:2px solid var(--ink)}
+.contacts li{padding:14px 0;border-bottom:1px solid var(--line)}
+.contacts small{display:block;font-size:14px;color:var(--ink2)}
+.contacts a,.contacts span{font-weight:500}
+@media (hover:hover){.contacts a:hover{color:var(--red)}}
+
+footer{background:var(--ink);color:#b9bbc1;font-size:13px;line-height:1.7;padding:32px var(--pad) 110px}
+footer .wrap{display:flex;flex-direction:column;gap:14px}
+footer img{height:24px;width:auto;margin-bottom:6px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,21,24,.96);border-top:1px solid rgba(255,255,255,.14);transform:translateY(110%);transition:transform .3s var(--out)}
+.bar.on{transform:none}
+.bar .btn{min-height:50px;justify-content:center;font-size:17px;font-weight:700}
+.bar .btn.call{min-height:50px;font-size:17px}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.rv.v{opacity:1;transform:none}
+
+/* entrance: one orchestrated moment */
+.num span{animation:up .7s var(--out) both}
+.num span+span{animation-delay:.08s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+
+/* ---------- tablet+ ---------- */
+@media (min-width:700px){
+  :root{--pad:40px}
+  .actions{grid-template-columns:1.4fr 1fr 1fr}
+  .btn.call{min-height:72px}
+  .btn{min-height:72px}
+  .num{font-size:15.6vw}
+  .sub{font-size:24px}
+  .h{font-size:44px}
+  .dim{display:table-cell;color:var(--ink2)}
+  .price{padding-top:88px}
+  .tbl td.p{font-size:28px}
+  .facts{grid-template-columns:repeat(4,1fr);margin-left:0;margin-right:0;padding:40px}
+}
+@media (min-width:1100px){
+  :root{--pad:64px}
+  .poster{padding:0 var(--pad)}
+  .top{height:80px}
+  .top img{height:32px}
+  .top span{font-size:16px}
+  .mid{padding:40px 0 36px}
+  .num{font-size:min(13.5vw,23vh)}
+  .rule{width:140px;margin:36px 0 28px}
+  .sub{font-size:28px;max-width:26em}
+  .sub small{font-size:18px}
+  .actions{gap:16px;padding-bottom:var(--pad)}
+  .btn,.btn.call{min-height:88px;font-size:22px;padding:0 32px}
+  .btn.call{font-size:24px}
+  .btn svg{width:26px;height:26px}
+  .price{padding:128px var(--pad) 24px}
+  .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:end;margin-bottom:48px}
+  .head .h,.head .h-sub{margin:0}
+  .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:96px;align-items:start}
+  .block{margin-top:0}
+  .facts{margin-top:112px;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:64px var(--pad);grid-template-columns:repeat(4,1fr)}
+  .facts b{font-size:88px}
+  .facts span{font-size:16px}
+  .lower{padding:128px var(--pad) 96px}
+  .lower .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:96px;align-items:start}
+  .contacts{margin-top:56px}
+  .bar{display:none}
+  footer{padding:48px var(--pad)}
+  footer .wrap{flex-direction:row;justify-content:space-between;align-items:flex-end}
+}
+@media (max-width:360px){
+  .top span{font-size:13px}
+  .tbl td.p{font-size:21px}
+  .facts b{font-size:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms!important;animation:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="poster" id="top">
+  <div class="top">
+    <a href="#top" aria-label="ЕГМ НЕРУД"><img src="../_assets/logo-on-dark.png" alt="ЕГМ НЕРУД" width="120" height="26"></a>
+    <span><b>24/7</b> на связи</span>
+  </div>
+
+  <div class="mid">
+    <p class="cap">Позвоните — назовём цену за 15 минут <span class="copied" id="copied" role="status"></span></p>
+    <a class="num" id="num" href="tel:+79629101530" aria-label="Позвонить: +7 (962) 910-15-30"><span>+7 (962)</span><span>910-15-30</span></a>
+    <div class="rule"></div>
+    <p class="sub">Щебень, песок, ПГС и грунт — своими самосвалами по Москве и МО.<small>Песок от 650 ₽/т · Щебень от 950 ₽/т · Подача от 24 часов</small></p>
+  </div>
+
+  <div class="actions">
+    <a class="btn call" href="tel:+79629101530">Позвонить
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn" href="#">WhatsApp
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn" href="#">Telegram
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+
+<main>
+  <section class="price" id="price">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 class="h">Прайс</h2>
+        <p class="h-sub">Ориентировочно, за тонну, без доставки. Точную цену подтвердим по звонку.</p>
+      </div>
+      <div class="cols">
+        <div class="rv">
+          <table class="tbl">
+            <thead><tr><th>Материал</th><th class="dim">Плотность</th><th class="r">Цена за тонну</th></tr></thead>
+            <tbody>
+              <tr><td>Щебень гранитный</td><td class="dim">1,4 т/м³</td><td class="r p">2 350 ₽</td></tr>
+              <tr><td>Щебень известняковый</td><td class="dim">1,3 т/м³</td><td class="r p">1 450 ₽</td></tr>
+              <tr><td>Щебень вторичный</td><td class="dim">1,35 т/м³</td><td class="r p">950 ₽</td></tr>
+              <tr><td>Песок сеяный</td><td class="dim">1,6 т/м³</td><td class="r p">650 ₽</td></tr>
+              <tr><td>Песок мытый</td><td class="dim">1,55 т/м³</td><td class="r p">900 ₽</td></tr>
+              <tr><td>ПГС</td><td class="dim">1,65 т/м³</td><td class="r p">800 ₽</td></tr>
+              <tr><td>Грунт плодородный</td><td class="dim">1,2 т/м³</td><td class="r p">700 ₽</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Фракции щебня: 5–10, 20–40, 40–70. Галька, ЩПС и отсев — по запросу.</p>
+        </div>
+
+        <div class="block rv">
+          <h3 class="h" style="font-size:24px;margin-bottom:14px">Доставка, один самосвал 25 т</h3>
+          <ul class="srv">
+            <li><b>В пределах МКАД</b><span class="y">7 500 ₽</span></li>
+            <li><b>До 30 км от МКАД</b><span class="y">8 500 ₽</span></li>
+            <li><b>30–60 км</b><span class="y">10 500 ₽</span></li>
+            <li><b>60–100 км</b><span class="y">13 500 ₽</span></li>
+          </ul>
+          <h3 class="h" style="font-size:24px;margin:40px 0 14px">Услуги</h3>
+          <ul class="srv">
+            <li><b>Вывоз грунта</b><span class="y">от 400 ₽/м³</span></li>
+            <li><b>Вывоз снега</b><span>по запросу</span></li>
+            <li><b>Аренда спецтехники</b><span>по запросу</span></li>
+            <li><b>Аренда контейнеров</b><span>по запросу</span></li>
+            <li><b>Самосвалы на объект</b><span>по запросу</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="facts rv">
+        <div><b>8<i>+</i></b><span>лет в поставках</span></div>
+        <div><b>7<i>+</i></b><span>единиц собственной техники</span></div>
+        <div><b>40<i>+</i></b><span>объектов ежемесячно</span></div>
+        <div><b>24/7</b><span>на связи</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lower" id="zayavka">
+    <div class="wrap">
+      <div class="rv">
+        <h2 class="h">Не удобно звонить?</h2>
+        <p class="h-sub">Оставьте номер и что нужно. Перезвоним в течение 15 минут.</p>
+        <form id="f" novalidate>
+          <label>Имя<input name="name" autocomplete="name" required></label>
+          <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+          <label>Что нужно<textarea name="need" placeholder="Например: песок сеяный, 2 машины, Химки"></textarea></label>
+          <button class="submit" type="submit">Отправить заявку</button>
+          <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+        <div class="thanks" role="status"><b>Спасибо.</b><span>Перезвоним в течение 15 минут.</span></div>
+        <ul class="contacts">
+          <li><small>Почта</small><a href="mailto:sale@egm-nerud.ru">sale@egm-nerud.ru</a></li>
+          <li><small>Адрес</small><span>г. Москва, пр-кт Мира, 102к1</span></li>
+        </ul>
+      </div>
+
+      <div class="rv">
+        <h2 class="h">Вопросы</h2>
+        <p class="h-sub">Как работаем: заявка, расчёт и договор, подача самосвала от 24 часов, выгрузка и документы.</p>
+        <details><summary>Сколько стоит доставка?</summary><p>Один самосвал на 25 тонн: 7 500 ₽ в пределах МКАД, до 13 500 ₽ за 60–100 км от МКАД.</p></details>
+        <details><summary>Как быстро подаёте технику?</summary><p>От 24 часов с момента заявки. Цену подтверждаем в течение 15 минут.</p></details>
+        <details><summary>Работаете с юрлицами?</summary><p>Да, по договору. После выгрузки передаём закрывающие документы.</p></details>
+        <details><summary>Возите сами или через подрядчиков?</summary><p>Собственными самосвалами, без посредников.</p></details>
+        <details><summary>Какой минимальный объём?</summary><p>От одной машины. Для стройплощадки можем организовать постоянную логистику.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="../_assets/logo-on-dark.png" alt="ЕГМ НЕРУД" width="110" height="24" loading="lazy"><br>ООО «ЕГМ» · ИНН 7727442967 · ОГРН 1207700145850</div>
+    <div>г. Москва, пр-кт Мира, 102к1<br>sale@egm-nerud.ru · +7 (962) 910-15-30</div>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn call" href="tel:+79629101530">Позвонить</a>
+  <a class="btn" href="#zayavka">Заявка</a>
+</div>
+
+<script>
+(function(){
+  /* sticky bar on mobile once the poster is out of view */
+  var bar=document.getElementById('bar'),poster=document.getElementById('top');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){bar.classList.toggle('on',!es[0].isIntersecting)},{threshold:0,rootMargin:'-80px 0px 0px 0px'}).observe(poster.querySelector('.actions'));
+  }else bar.classList.add('on');
+
+  /* desktop: click on the number copies it; touch/mobile: tel: link works as is */
+  var num=document.getElementById('num'),cp=document.getElementById('copied'),t;
+  num.addEventListener('click',function(e){
+    if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches||!navigator.clipboard)return;
+    e.preventDefault();
+    navigator.clipboard.writeText('+7 (962) 910-15-30').then(function(){
+      cp.textContent='Номер скопирован';cp.classList.add('on');clearTimeout(t);t=setTimeout(function(){cp.classList.remove('on')},1800);
+    },function(){location.href='tel:+79629101530'});
+  });
+
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add('v')});
+
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target;
+    if(!f.name.value.trim()||f.phone.value.replace(/\D/g,'').length<10){(f.name.value.trim()?f.phone:f.name).focus();return}
+    f.classList.add('done');
+  });
+})();
+</script>
+</body>
+</html>
